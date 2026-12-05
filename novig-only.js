@@ -36,8 +36,19 @@
     for (var k = 0; k < Math.min(rows.length, 5) && bi < 0; k++) {
       rows[k].forEach(function (h, j) { if (bi < 0 && /^\s*(book|sportsbook)\s*$/i.test(h)) { bi = j; hi = k; } });
     }
-    if (bi < 0) return text;   // not a bet list: leave it alone
-    var keep = rows.slice(0, hi + 1).concat(rows.slice(hi + 1).filter(function (r) { return isNovig(r[bi]); }));
+    var notes = false;
+    if (bi < 0) {   // no book column: a bet log whose notes start with the book ("Novig, odds -102. Final: ...")
+      rows[0].forEach(function (h, j) { if (bi < 0 && /^\s*notes?\s*$/i.test(h)) { bi = j; hi = 0; notes = true; } });
+      if (bi < 0 || !rows.slice(1).some(function (r) { return /^\s*(novig|fanduel|betmgm|caesars|fanatics|kalshi|draftkings|thescore)\b/i.test(r[bi] || ''); })) return text;   // not a bet list
+    }
+    var ok = function (r) { return notes ? /^\s*novig\b/i.test(r[bi] || '') : isNovig(r[bi]); };
+    var head = rows[hi], data = rows.slice(hi + 1), kept = data.filter(ok);
+    // A feed whose first row also carries the card's week / update time (NFL card): keep that row with its bet blanked, so the page still loads.
+    if (data.length && !ok(data[0]) && head.some(function (h) { return /^\s*(updated|rec_w)\s*$/i.test(h); })) {
+      var stub = data[0].map(function (v, j) { return /^\s*(player|bet|fight|matchup|game|team|side|line|stat|odds|book|sportsbook|expert|stake|result|key)\s*$/i.test(head[j]) ? '' : v; });
+      kept.unshift(stub);
+    }
+    var keep = rows.slice(0, hi + 1).concat(kept);
     return keep.map(function (r) { return r.map(csvCell).join(','); }).join('\n') + '\n';
   }
 
@@ -179,6 +190,7 @@
     if (u.origin === location.origin && path.indexOf(BASE) === 0 && /\.(json|csv)$/i.test(path) && BASE !== MAIN) {
       u.pathname = MAIN + path.slice(BASE.length);
       if (/\/nfl-data\/pregame\.json$/i.test(u.pathname)) return realFetch(u.toString(), init).then(function (r) { return r.ok ? r.json().then(function (d) { return jsonRes(pregameNovig(d)); }) : r; });
+      if (/\.csv$/i.test(u.pathname)) return realFetch(u.toString(), init).then(function (r) { return r.ok ? r.text().then(function (t) { return new Response(novigRowsOnly(t), { status: 200, headers: { 'content-type': 'text/csv' } }); }) : r; });
       return realFetch(u.toString(), init);
     }
     // no Kalshi, no Polymarket
