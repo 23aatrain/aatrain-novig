@@ -32,7 +32,8 @@
       { href: 'ufc.html', label: 'Bet card', desc: 'Fight-night bets, live' },
       { href: 'ufc.html#edge', label: 'Edge sheet', desc: 'Octagon Edge: backtested angles' } ] },
     { id: 'tools', label: 'Tools', icon: '\ud83d\udee0\ufe0f', pages: [
-      { href: 'lines.html', label: 'Line shop', desc: 'Novig lines, model edges and analyst picks' } ] },
+      { href: 'lines.html', label: 'Line shop', desc: 'Novig lines, model edges and analyst picks' },
+      { href: 'maker.html', label: 'Maker lab', desc: 'Is posting your own price on Novig profitable?' } ] },
     { id: 'games', label: 'Games', icon: '\ud83c\udfae', pages: [
       { href: 'https://23aatrain.github.io/atrains-games/', label: "Atrain's Games", desc: "You're the Ref and Call the Play", ext: true } ] }
   ];
