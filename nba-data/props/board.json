@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 8:18 PM ET",
+"updated": "Thu Dec 31, 10:50 PM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -977,46 +977,16 @@
 "home": "Phoenix Suns",
 "start": "2027-01-01T02:00:00.000Z",
 "tip_et": "Thu Dec 31, 9:00 PM ET",
-"started": false,
+"started": true,
 "props": [
-{
-"player": "Karl-Anthony Towns",
-"team": "New York Knicks",
-"stat": "Rebounds",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1591-1496-74",
-"units": 91.7,
-"line": 13.5,
-"odds": -152.0,
-"posted": "12:40 PM"
-}
-],
-"line": 13.5,
-"odds": -120.0,
-"book": "BetMGM",
-"model": {
-"proj": 13.5,
-"min": 34.7,
-"p": 0.553,
-"push": 0.0,
-"ev": 0.015
-}
-},
 {
 "player": "Devin Booker",
 "team": "Phoenix Suns",
 "stat": "Points",
 "side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Brian Condon",
@@ -1029,14 +999,44 @@
 }
 ],
 "line": 28.5,
-"odds": -113.0,
-"book": "Caesars",
+"odds": -125.0,
+"book": "",
 "model": {
 "proj": 28.7,
 "min": 36.4,
 "p": 0.536,
 "push": 0.0,
-"ev": 0.01
+"ev": -0.035
+}
+},
+{
+"player": "Karl-Anthony Towns",
+"team": "New York Knicks",
+"stat": "Rebounds",
+"side": "Under",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1591-1496-74",
+"units": 91.7,
+"line": 13.5,
+"odds": -152.0,
+"posted": "12:40 PM"
+}
+],
+"line": 13.5,
+"odds": -152.0,
+"book": "",
+"model": {
+"proj": 13.5,
+"min": 34.7,
+"p": 0.553,
+"push": 0.0,
+"ev": -0.082
 }
 },
 {
@@ -1045,8 +1045,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Prop Bet Guy",
@@ -1060,7 +1060,7 @@
 ],
 "line": 7.5,
 "odds": -120.0,
-"book": "theScore Bet",
+"book": "",
 "model": {
 "proj": 6.2,
 "min": 16.9,
